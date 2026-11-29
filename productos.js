@@ -6,15 +6,23 @@ const CAMPOS_RESUMEN =
 
 // Punto 1: buscar por modelo, marca, categoría o descripción
 export async function buscarProductos(termino) {
-  const like = `%${termino}%`;
+  const palabras = termino.trim().split(/\s+/);
+
+  const condiciones = palabras.map(() =>
+    "CONCAT_WS(' ', marca, modelo, categoria, descripcion) LIKE ?"
+  );
+
+  const valores = palabras.map(palabra => `%${palabra}%`);
+
   const [filas] = await pool.query(
     `SELECT ${CAMPOS_RESUMEN}
      FROM productos
-     WHERE modelo LIKE ? OR marca LIKE ? OR categoria LIKE ? OR descripcion LIKE ?
+     WHERE ${condiciones.join(" AND ")}
      ORDER BY disponible DESC, precio ASC
      LIMIT 5`,
-    [like, like, like, like]
+    valores
   );
+
   return filas;
 }
 
