@@ -1,10 +1,5 @@
 USE storefinal;
 
-DELETE FROM consultados;
-DELETE FROM especificaciones;
-DELETE FROM productos;
-ALTER TABLE productos AUTO_INCREMENT = 1;
-
 INSERT INTO productos
 (id, categoria, marca, modelo, descripcion, garantia, stock, fotografia, metodopago, precio, disponible) VALUES
 (1, 'Informática', 'DELL',     'All in One', 'Computadora personal',        24,  5, 'img/dell-aio.jpg',   'visa',     4500.00, 1),
@@ -24,5 +19,4 @@ INSERT INTO especificaciones (idproducto, especificacion, valor) VALUES
 (4, 'RAM', '8 Gb'), (4, 'Almacenamiento', '256 Gb'), (4, 'Pantalla', '6.6" AMOLED'),
 (6, 'Resolución', '4K UHD'), (6, 'Pantalla', '50"');
 
-SELECT COUNT(*) FROM productos;                      -- 8
 SELECT * FROM especificaciones WHERE idproducto = 1; -- 5 filas
